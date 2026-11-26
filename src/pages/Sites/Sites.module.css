@@ -1,0 +1,29 @@
+.page {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black); /* the grain's overlay blend needs a solid backdrop */
+  padding: calc(var(--header-h) + clamp(60px, 8vw, 120px)) 0 clamp(80px, 10vw, 140px);
+}
+
+.eclipse {
+  width: min(60vw, 680px);
+  right: -18%;
+  top: -30%;
+  z-index: -1;
+}
+
+.head {
+  max-width: 900px;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+
+.title {
+  margin: 18px 0 20px;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.sub {
+  max-width: 52ch;
+  color: var(--muted);
+}

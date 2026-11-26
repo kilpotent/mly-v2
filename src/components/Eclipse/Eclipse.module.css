@@ -1,0 +1,69 @@
+.eclipse {
+  position: absolute;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+/* wide ambient wash (a soft gradient already — no blur filter needed) */
+.halo {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(147, 112, 219, 0.34),
+    rgba(102, 39, 178, 0.14) 55%,
+    transparent 100%
+  );
+}
+
+/* The ring of light, brightest on one side. Deliberately static: a rotating,
+   blurred, masked layer is re-composited every frame and made the page stutter. */
+.rim {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 70%,
+    var(--glow-core) 77%,
+    var(--glow-mid) 81%,
+    rgba(102, 39, 178, 0.65) 88%,
+    rgba(74, 31, 134, 0.22) 95%,
+    transparent 100%
+  );
+  filter: blur(12px);
+  -webkit-mask-image: conic-gradient(
+    from 210deg,
+    #000 0deg,
+    #000 100deg,
+    rgba(0, 0, 0, 0.32) 190deg,
+    rgba(0, 0, 0, 0.2) 270deg,
+    #000 360deg
+  );
+  mask-image: conic-gradient(
+    from 210deg,
+    #000 0deg,
+    #000 100deg,
+    rgba(0, 0, 0, 0.32) 190deg,
+    rgba(0, 0, 0, 0.2) 270deg,
+    #000 360deg
+  );
+}
+
+/* The dark moon. No hard edge: it fades out over its outer ring so the glow
+   bleeds softly inward as well as outward (a gradient, not a blur filter). */
+.disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.9) 80%,
+    rgba(0, 0, 0, 0.6) 88%,
+    rgba(0, 0, 0, 0.25) 95%,
+    transparent 100%
+  );
+}

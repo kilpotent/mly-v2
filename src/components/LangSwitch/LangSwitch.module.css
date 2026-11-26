@@ -1,0 +1,45 @@
+.switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  isolation: isolate;
+}
+
+.switch button {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  min-width: 42px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+  transition: color 0.25s ease;
+}
+
+.switch button:hover {
+  color: var(--white);
+}
+
+.switch button[aria-pressed="true"] {
+  color: var(--white);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--purple);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.thumb[data-pos="gr"] {
+  transform: translateX(100%);
+}

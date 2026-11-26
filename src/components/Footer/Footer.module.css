@@ -1,0 +1,213 @@
+.footer {
+  position: relative;
+  background: var(--black);
+}
+
+/* ================= BIG CTA ================= */
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black); /* the grain's overlay blend needs a solid backdrop */
+  padding: clamp(80px, 9vw, 140px) 0 clamp(130px, 14vw, 210px);
+  border-top: 1px solid var(--line);
+}
+
+/* eclipse rising from below the fold, like a sunrise — off to the right so
+   the purple rim never sits behind the purple "visible." */
+.ctaEclipse {
+  left: 86%;
+  bottom: 0;
+  width: min(760px, 130vw);
+  transform: translate(-50%, 76%);
+  z-index: -1;
+}
+
+@media (max-width: 900px) {
+  .ctaEclipse {
+    left: 60%;
+    transform: translate(-50%, 80%);
+  }
+}
+
+.ctaInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.ctaLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 44px;
+}
+
+.ctaText {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.1;
+}
+
+.ctaAccent {
+  white-space: nowrap;
+  color: var(--purple);
+}
+
+.ctaBtn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(60px, 5.6vw, 88px);
+  aspect-ratio: 1;
+  margin-bottom: 0.4vw;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--white);
+  transition:
+    transform 0.6s var(--ease-out),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.ctaLink:hover .ctaBtn,
+.ctaLink:focus-visible .ctaBtn {
+  transform: rotate(45deg) scale(1.06);
+  background: var(--white);
+  color: var(--purple-deep);
+}
+
+/* ================= COLUMNS ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+
+.logo {
+  width: auto;
+  height: 64px;
+}
+
+.tagline {
+  margin-top: 20px;
+  max-width: 30ch;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.colTitle {
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.col a:hover {
+  color: var(--white);
+}
+
+.col a svg {
+  color: var(--purple);
+}
+
+/* ================= BOTTOM BAR ================= */
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 22px;
+  padding-bottom: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.toTopIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    transform 0.4s var(--ease-out),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.toTop:hover {
+  color: var(--white);
+}
+
+.toTop:hover .toTopIcon {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .logo {
+    height: 52px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

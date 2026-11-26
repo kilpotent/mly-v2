@@ -1,0 +1,199 @@
+.contact {
+  padding: clamp(60px, 8vw, 120px) 0 clamp(80px, 10vw, 150px);
+  scroll-margin-top: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: var(--surface);
+}
+
+/* ================= LEFT: INFO ================= */
+
+.info {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--black); /* the grain's overlay blend needs a solid backdrop */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(32px, 5vw, 72px);
+  border-right: 1px solid var(--line);
+}
+
+.eclipse {
+  width: 140%;
+  left: -70%;
+  bottom: -80%;
+  z-index: -1;
+  opacity: 0.85;
+}
+
+.title {
+  margin-top: 6px;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+}
+
+.lead {
+  max-width: 38ch;
+  color: var(--muted);
+}
+
+.channels {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.4s var(--ease-out);
+}
+
+.channelIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--purple);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.channelText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.channelLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.channelValue {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  overflow-wrap: anywhere;
+}
+
+.channelArrow {
+  color: var(--dim);
+  transition:
+    transform 0.4s var(--ease-out),
+    color 0.25s ease;
+}
+
+.channel:hover {
+  padding-left: 8px;
+}
+
+.channel:hover .channelIcon {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+.channel:hover .channelArrow {
+  color: var(--purple);
+  transform: rotate(45deg);
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.social a:hover {
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+/* ================= RIGHT: FORM ================= */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  padding: clamp(32px, 5vw, 72px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 10px;
+}
+
+.status {
+  flex: 1 1 220px;
+  font-size: 0.88rem;
+}
+
+.success {
+  color: var(--success);
+}
+
+.error {
+  color: var(--error);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+    border-radius: 24px;
+  }
+
+  .info {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eclipse {
+    width: 120%;
+    left: auto;
+    right: -60%;
+    bottom: auto;
+    top: -70%;
+  }
+}

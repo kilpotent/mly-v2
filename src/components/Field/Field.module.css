@@ -1,0 +1,70 @@
+.field {
+  position: relative;
+  padding-top: 22px;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  outline: none;
+  resize: vertical;
+}
+
+.field textarea {
+  min-height: 110px;
+}
+
+.field label {
+  position: absolute;
+  left: 0;
+  top: 32px;
+  color: var(--dim);
+  font-size: 1.05rem;
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform 0.35s var(--ease-out),
+    color 0.3s ease;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-28px) scale(0.74);
+  color: var(--glow-core);
+}
+
+/* purple line that draws across on focus (the visible focus indicator) */
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--purple);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.field input:focus ~ .bar,
+.field textarea:focus ~ .bar {
+  transform: scaleX(1);
+}
+
+/* keep browser autofill from painting the field white/yellow */
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--white);
+  -webkit-box-shadow: 0 0 0 100px var(--surface) inset;
+  caret-color: var(--white);
+}

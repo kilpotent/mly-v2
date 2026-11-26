@@ -1,0 +1,111 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--header-h) 20px 22vh;
+  text-align: center;
+  background-color: var(--black);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url("/background-images/hero-desktop.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5vh;
+}
+
+/* ================= HEADLINE ================= */
+
+.intro {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1.25;
+  -webkit-text-stroke: 0.1px var(--purple);
+}
+
+.line {
+  display: block;
+  animation: lineIn 1s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.introSub {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  animation: fade 1s 0.7s ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ================= CHEVRON ================= */
+
+.scrollBtn {
+  position: absolute;
+  left: 50%;
+  bottom: 14vh;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  border-radius: 50%;
+  color: var(--muted);
+  animation:
+    fade 1s 1s ease both,
+    bob 2.4s 2s ease-in-out infinite;
+  transition: color 0.25s ease;
+}
+
+.scrollBtn:hover {
+  color: var(--white);
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .hero {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+      url("/background-images/hero-mobile.jpg");
+    padding-bottom: 20vh;
+  }
+
+  .intro {
+    font-size: 2.1rem;
+    padding: 0 6px;
+  }
+
+  .scrollBtn {
+    bottom: 12vh;
+  }
+}
