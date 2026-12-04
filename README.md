@@ -1,8 +1,9 @@
-# mly.design — alternate take
+# mly.design
 
-A second design direction for [mlydesign.gr](https://www.mlydesign.gr). It keeps the
-brand's palette, logo, fonts and content, but changes the layout, typography and
-interaction.
+The current design of [mlydesign.gr](https://www.mlydesign.gr), replacing the previous
+version. It keeps the brand's palette, logo, fonts and content, but changes the layout,
+typography and interaction. The comparisons below ("Live site") refer to that previous
+version.
 
 ## Run it
 
@@ -13,14 +14,12 @@ npm run build    # type-check + production build into dist/
 npm run lint
 ```
 
-## Client preview
+## Deployment
 
-This version is deployed as its own Vercel project, separate from the live site, so the
-client can review it. It is hidden from search engines in two places; remove both before
-it replaces the live site:
-
-- `<meta name="robots" content="noindex, nofollow">` in `index.html`
-- the `X-Robots-Tag` header in `vercel.json`
+This version is the live site at [www.mlydesign.gr](https://www.mlydesign.gr). It is
+deployed by Vercel from `main` (the domain's DNS is also managed by Vercel), and the
+bare `mlydesign.gr` redirects to `www`. `vercel.json` sends every path to `index.html`
+so the client-side routes (`/`, `/about`, `/sites`) work on reload.
 
 ## What's the same as the live site
 
